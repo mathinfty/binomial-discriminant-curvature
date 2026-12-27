@@ -1,0 +1,1718 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\csch}{csch}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{\bfseries The smallest log-concavity gap of the reduced\\
+ binomial discriminant}
+\author{}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The smallest relative log-concavity gap among the coefficients
+of the reduced binomial discriminant is
+$n^{-4}(82.212594672\ldots+290.48120263\ldots/n+O(n^{-2}))$.
+It is attained at indices
+$0.0754296746658\ldots\,n^3-0.027579959\ldots\,n^2+O(n)$.
+We determine the limiting profile throughout the coefficient range
+and identify its logarithmic singularity at the closing of the
+support gap of the free unitary normal law. We prove uniqueness
+and nondegeneracy of the minimizing point of the limiting profile.
+An expansion of the logarithmic discriminant in the full-support
+region gives a rounding rule for the finite minimizing indices.
+The same two leading constants apply to normalized gaps of
+consecutive Toeplitz minors of any fixed order. For orders growing
+linearly with $n$, we compute the change in the second constants
+and prove a uniform rounding rule.
+\end{abstract}
+
+\section{Sharp constants and the coefficient profile}\label{sec:sharp-gap}
+
+Let $N=\binom n2$, $L=\binom n3$ and define
+\[
+ F_n(x,q)=\sum_{l=0}^n\binom nl q^{\binom l2}x^l,\qquad
+ P(q)=\frac{\Disc_x F_n(x,q)}{n^n q^{2L}(1-q)^N}
+             =\sum_{j=0}^L p_j q^j .
+\]
+Sokal's Conjecture~2 \cite[slide 33]{Sokal} asks for strict
+log-concavity of the coefficients of $J_n=n^nP$.
+We study how close the inequality comes to equality.
+We use the positivity proof \cite{Pos} and the asymptotic
+minor theorem \cite{Min}, which proves this conjecture for
+all sufficiently large $n$. The finite range left by that
+theorem is not settled here.
+
+Put $p_j=0$ outside $[0,L]$ and let $T(s)=\log P(e^s)$.
+Define $\Delta_0(j)=1$ and
+\[
+ \Delta_r(j)=\det(p_{j+b-a})_{0\le a,b<r}\qquad(r\ge1).
+\]
+Use the notation
+\[
+   H_n(u)=\frac{T(u/n)-T(0)}{n^2},\qquad
+   C_{n,r}(j)=\frac1r\left(1-
+        \frac{\Delta_r(j-1)\Delta_r(j+1)}{\Delta_r(j)^2}\right).
+\]
+In particular $C_{n,1}(j)=1-p_{j-1}p_{j+1}/p_j^2$. All minima
+are over the integer indices $1\le j<L$. The denominators are
+positive in the ranges used below, for all sufficiently large $n$.
+\begin{theorem}\label{th:sharp-gap}
+We have \(H_n\to H\) in \(C^2_{\rm loc}(\mathbb R)\).
+The function \(V=H''\) is strictly positive and \(H'\) maps
+\(\mathbb R\) onto \((0,1/6)\). Moreover
+\[
+             H(0)=0,\qquad H'(0)=1/24,\qquad V(0)=1/288 .
+\]
+For \(u\ne0\) put
+\[
+ G_u(y)=2y\sqrt u\,\coth(y\sqrt u/2)-y^2-u,\qquad
+ R_u=\begin{cases}\infty&u>0,\\
+             2\pi/\sqrt{-u}&u<0.\end{cases}
+\]
+For \(u<0\) the first term in \(G_u\) means
+\(2y\sqrt{-u}\cot(y\sqrt{-u}/2)\). Then
+\begin{equation}\label{eq:sharp-V}
+ V(u)=\frac1{2u^2}\left(
+  1-\frac1\pi\int_0^{R_u}y^2\sqrt{(G_u(y))_+}\,dy\right).
+\end{equation}
+For \(j/n^3\to\alpha\in(0,1/6)\), let \(H'(u)=\alpha\).
+There is an absolute $c>0$ such that uniformly for
+\(1\le r\le c n\),
+\begin{equation}\label{eq:sharp-profile}
+    n^4 C_{n,r}(j)\longrightarrow\frac1{V(u)},\qquad
+    n^{-2}\log\frac{p_j}{P(1)}
+                   \longrightarrow I(\alpha)=H(u)-\alpha u .
+\end{equation}
+The limits are locally uniform in \(\alpha\).
+
+There is a unique global maximizer \(u_*\) of \(V\), with
+\[
+\begin{aligned}
+   5.1080653860993 &< u_* <5.1080653860994,\\
+   0.0754296746658 &< H'(u_*) <0.0754296746659,\\
+   82.21259467206 &< 1/V(u_*) <82.21259467207.
+\end{aligned}
+\]
+If \(j_{n,r}\) is any minimizing index of \(C_{n,r}\) in
+\(1\le j<L\), then, uniformly in the same range of \(r\),
+\begin{equation}\label{eq:sharp-min}
+   \frac{j_{n,r}}{n^3}\longrightarrow H'(u_*),\qquad
+          n^4 C_{n,r}(j_{n,r})\longrightarrow 1/V(u_*).
+\end{equation}
+In particular \(r=1\) gives the sharp constant for the relative
+log-concavity gap of the coefficients.
+\end{theorem}
+
+\begin{corollary}\label{cor:sharp-regular}
+The functions \(H\) and \(I\) are real analytic except at \(4\)
+and \(H'(4)\), respectively. At their exceptional arguments they
+are \(C^3\) and have no finite fourth derivative. In fact
+\begin{equation}\label{eq:sharp-cusp}
+ V(4+h)=B_0(h)-\frac{3\sqrt3}{512\pi}\,h^2\log|h|
+\end{equation}
+for a \(C^2\) function \(B_0\) near zero.
+\end{corollary}
+
+
+\begin{theorem}\label{th:second}
+For some absolute $c>0$, uniformly for $1\le r\le cn$, write
+$\rho=r/n$ and $\alpha_*=H'(u_*)$. There are polynomials
+$X_l(\rho)$ of degree at most $l$ and a linear function $C_1$
+such that
+\begin{align}
+ n^4\min_j C_{n,r}(j)&=\frac1{V(u_*)}+\frac{C_1(\rho)}n
+                                       +O(n^{-2}),\label{eq:finitegap}\\
+ j_{n,r}&=n^3\alpha_*+n^2 X_1(\rho)+O(n).\label{eq:finiteindex}
+\end{align}
+More precisely, every minimizing index satisfies
+\begin{equation}\label{eq:round}
+ \left| j_{n,r}-\left(n^3\alpha_*+n^2 X_1(\rho)+
+                           n X_2(\rho)+X_3(\rho)\right)
+                     \right|\le \frac12+O(n^{-1}).
+\end{equation}
+The first corrections are $C_1(\rho)=c_1+c_2\rho$ and
+$X_1(\rho)=x_1+x_2\rho$, with
+\[
+ \begin{aligned}
+  290.48120263&<c_1<290.48120264,\qquad
+    &-1033.398430&<c_2<-1033.398429,\\
+ -0.027579960&<x_1<-0.027579959,
+    &-0.686254300&<x_2<-0.686254299.
+ \end{aligned}
+\]
+\end{theorem}
+
+Equation~\eqref{eq:round} allows two adjacent integers when the
+prediction is very close to a half-integer. We obtain the
+polynomials from a complete expansion in a neighborhood of the
+minimum. For fixed $r$ the correction of order $1/n$ to the
+scaled gap comes entirely from the correction to the variance.
+When $r$ is proportional to $n$, the Gaussian normalization of
+the determinant contributes at the same order.
+
+
+\section{The variance function}
+
+\subsection{Inputs from the minor theorem}
+We list the facts from \cite{Min} that we use. For $0<j<L$ let
+$T'(s_j)=j$, $\sigma_j^2=T''(s_j)$, $k=\min(j,L-j)$.
+The consecutive minor equivalent and the Desnanot--Jacobi identity
+give, uniformly in the range of Theorem~\ref{th:sharp-gap},
+\begin{equation}\label{eq:curv}
+ C_{n,r}(j)=(1+o(1))\frac{k}{(k+r)\sigma_j^2},\qquad
+               \sigma_j^2\asymp k(1+k/N).
+\end{equation}
+The ordinary coefficient estimate in \cite{Min} gives
+\begin{equation}\label{eq:coef}
+ \frac{p_j e^{s_j j}}{P(e^{s_j})}\sim \frac1{\sqrt{2\pi}\sigma_j}
+       \qquad\text{locally uniformly for }0<j/n^3<1/6 .
+\end{equation}
+For $|s|\le1/2$ we use the two-sided estimates of \cite{Min}
+\begin{align}
+ T''(s)&\asymp n^2/(|s|+1/n)^2,\label{eq:var}\\
+ \min(T'(s),L-T'(s))&\asymp n^2/(|s|+1/n).\label{eq:mean}
+\end{align}
+Also $H_n$ is analytic on a fixed disk at zero with values bounded
+uniformly in $n$ on a smaller fixed disk.
+For real $u$ in a fixed compact set we use the Fourier bound
+\begin{equation}\label{eq:localfour}
+ \left|P(e^{u/n+i\theta})/P(e^{u/n})\right|
+          \le C\exp(-c\min(n^4\theta^2,n^2)),\quad |\theta|\le\pi .
+\end{equation}
+
+We recall the real-root coordinates and estimates from \cite{Min}.
+For $s>0$ write the zeros of $F_n(-X,e^s)$ as
+$X_i=\exp(-(n-1)s/2+ib_i)$, with increasing angles in
+$(-\pi,\pi)$. For $s<0$ use $X_i=\exp(-(n-1)s/2+b_i)$ with
+increasing real $b_i$. In both cases the positions are symmetric.
+For $\tau=|s|$ they satisfy
+\begin{equation}\label{eq:soc-flow}
+ w_i=\frac{db_i}{d\tau}=\sum_{j\ne i}f(b_i-b_j),\qquad
+ f(x)=\tfrac12\cot(x/2)\ \text{or}\ \tfrac12\coth(x/2),
+\end{equation}
+respectively, by differentiation of the polynomial equation.
+Let $g_i=b_{i+1}-b_i$ and include the closing gap
+$2\pi+b_1-b_n$ on the circle. When $n\tau$ lies in a fixed compact
+subset of $(0,\infty)$ the estimates in \cite{Min} give
+\begin{equation}\label{eq:gap-sharp}
+ \begin{array}{ll}
+ g_i\ge c/n,\quad g_i'\le g_i/(2\tau) &\text{on the circle},\\
+ g_i>\tau,\quad 0\le g_i'\le Cg_i/\tau &\text{on the line}.
+ \end{array}
+\end{equation}
+Write $K=-f'$ and $S=\sum_{i<j}\log(4\sin^2((b_i-b_j)/2))$,
+using $\sinh$ in place of $\sin$ on the line. In either case
+$S'=2\sum_i w_i^2$.
+\subsection{Moments of the roots and the limiting velocity}
+
+The weak
+limits of the centered roots are known, see \cite{Kab} and
+\cite[Theorem 2.5]{Kab2}.
+We give the moment argument needed to identify the velocity in
+the limit.
+
+Fix \(u\ne0\). At time \(\tau=|u|/n\) write \(\xi_i=e^{ib_i}\)
+on the circle and \(\xi_i=e^{b_i}\) on the line. Put
+\(m_{n,k}=n^{-1}\sum_i\xi_i^k\) for \(k\ge1\).
+Pairing the terms with indices \(i,j\) and \(j,i\) in
+\eqref{eq:soc-flow} gives, on both sides,
+\[
+ \frac{d m_{n,k}}{du}=-\frac k2\left((1-k/n)m_{n,k}
+              +\sum_{l=1}^{k-1}m_{n,l}m_{n,k-l}\right),
+              \qquad m_{n,k}(0)=1 .
+\]
+Indeed the paired quotient is
+\((\xi_i^k-\xi_j^k)(\xi_i+\xi_j)/(\xi_i-\xi_j)\).
+Triangularity gives convergence for each fixed \(k\) to \(m_k(u)\)
+satisfying the limiting system. The formal series
+\(M=\sum_{k\ge1}m_k z^k\) solves
+\(M_u=-(M+1/2)zM_z\), \(M(z,0)=z/(1-z)\).
+Consequently
+\begin{equation}\label{eq:sharp-moments}
+  M=z(1+M)e^{-u(M+1/2)},\qquad
+  m_k(u)=\frac1k[w^{k-1}](1+w)^k e^{-ku(w+1/2)}
+\end{equation}
+by implicit differentiation and Lagrange inversion.
+
+For \(u=-v<0\), induction on \(k\) in the differential equation
+gives \(0<m_{n,k}(-v)\le m_k(-v)\le(2e^{3v/2})^k\), the last
+inequality following by nonnegativity in \eqref{eq:sharp-moments}.
+Letting \(k\to\infty\) and using symmetry gives
+\(|b_i|\le\log2+3v/2\). Thus the moment limits determine a
+weak limit in each case. Denote by \(\mu\) the limiting law
+of the positions \(b_i\) on the real axis, using angles in
+\([-\pi,\pi]\) on the circle. There is no atom at the cut,
+since the gaps are bounded below by \(c_u/n\) by
+\eqref{eq:gap-sharp} on the circle and by \(v/n\) on the line.
+
+Write \(W_i=w_i/n\). The empirical mean of \(W_i\) is zero.
+The total variation of this array is bounded uniformly in \(n\),
+by \eqref{eq:gap-sharp}. On the circle the positive
+increments sum to at most $\pi/|u|$ and the negative increments
+balance them. On the line the rescaled velocities are increasing
+and uniformly Lipschitz in the bounded interval of positions. In particular \(\max_i|W_i|\) is bounded.
+Regard \(b_i,W_i\) as step functions on
+\(((i-1)/n,i/n]\). From any subsequence take a further one on
+which both converge almost everywhere, by Helly's selection
+theorem. The limiting position is strictly increasing on the
+set of convergence by the lower gap bound. Hence the limiting
+velocity can be written as a bounded measurable function \(U\)
+of position. Indeed the inverse of the limiting position on
+a full-measure set is the distribution function of \(\mu\).
+
+Write \(\xi(x)=e^{ix}\) or \(e^x\) as appropriate, and use \(f\)
+from \eqref{eq:soc-flow}. Pairing indices in the
+finite sums and passing to the limit gives
+\begin{equation}\label{eq:sharp-vel}
+ \int p(\xi(x))U(x)\,d\mu(x)
+   =\frac12\iint \big(p(\xi(x))-p(\xi(y))\big) f(x-y)
+                                     \,d\mu(x)d\mu(y)
+\end{equation}
+for every polynomial \(p\), also allowing Laurent polynomials
+on the circle. The apparent singularities are removable.
+These test functions determine \(U\) almost everywhere. Thus
+the original sequence satisfies
+\begin{equation}\label{eq:sharp-S}
+    n^{-3} S'(|u|/n)=\frac2n\sum_i W_i^2\longrightarrow
+                                             2\int U^2\,d\mu .
+\end{equation}
+
+The exact
+discriminant scaling gives
+\begin{equation}\label{eq:sharp-disc}
+ T(s)= S(|s|)+(L+N)s-N\log|e^s-1|-n\log n
+\end{equation}
+using the corresponding flow on each side, since
+\((n-1)N-2L=L+N\). In particular \eqref{eq:sharp-S}
+determines the pointwise limit of \(H_n'\) off zero.
+It will be convenient to denote that limit by \(H'\).
+
+
+\subsection{The circle}
+
+Fix \(u>0\), put \(t=u/2\), and use \eqref{eq:sharp-moments}.
+Symmetry gives
+\[
+   F(z)=1+2M(z,u)=\int\frac{e^{ix}+z}{e^{ix}-z}\,d\mu(x),
+       \qquad z=\frac{F-1}{F+1}\exp(tF).
+\]
+For \(|z|<1\) the solution in the right half-plane is unique.
+Indeed \(w=(F-1)/(F+1)\) solves
+\(w=z\exp[-t(1+w)/(1-w)]\), and Rouch\'e's theorem on
+\(|w|=\rho\) with \(|z|<\rho<1\) gives one solution.
+Thus \(F\) maps the disk conformally onto the part of
+\(\Re F>0\) where the right side of the inverse relation has
+modulus less than one. Writing \(F=a+ib\), this domain is
+\[
+     a_-<a<a_+,\qquad b^2<2a\coth(ta)-a^2-1 .
+\]
+Indeed the right side is positive precisely when
+\(u<2a^{-1}\log|(1+a)/(1-a)|\), with the infinite value
+at \(a=1\). This last function increases from \(4\) to infinity
+on \((0,1)\) and decreases from infinity to zero on \((1,\infty)\).
+Thus \(a_+>1\) and \(0\le a_-<1\), with \(a_-=0\) for \(u\le4\).
+The domain is a bounded Jordan domain, including at \(u=4\).
+It follows that \(F\) extends continuously to the boundary.
+
+On the boundary write \(F(e^{ix})=a(x)+ib(x)\). The Poisson
+formula yields \(d\mu(x)=a(x)\,dx/(2\pi)\) and
+\eqref{eq:sharp-vel} gives \(U=b/2\). For the latter, use
+\(\Im F(\rho e^{ix})/2\) first. The kernel is odd in \(x-y\)
+and tends to \(\tfrac12\cot((x-y)/2)\). After symmetrization
+against the test polynomial the integrand is uniformly bounded,
+so the identity follows by dominated convergence.
+Taking the real part of the circular average of \(F^3\) gives
+\(\int(a^3-3ab^2)\,dx/(2\pi)=1\).
+Equations \eqref{eq:sharp-S} and \eqref{eq:sharp-disc} thus give
+\begin{equation}\label{eq:sharp-circle-cube}
+       H'(u)=-\frac1{2u}+\frac16
+                      \int_{-\pi}^{\pi}a(x)^3\frac{dx}{2\pi}.
+\end{equation}
+
+On the upper curved boundary put
+\(b=\sqrt{2a\coth(ta)-a^2-1}\) and
+\[
+        x=t b+\arg\frac{a-1+ib}{a+1+ib}.
+\]
+Here the argument is in \((0,\pi)\).
+Write \(\mathcal A(F)=tF+\log((F-1)/(F+1))\).
+For \(a,b>0\), \(\mathcal A'=t+2/(F^2-1)=P_0+iQ_0\)
+with \(Q_0<0\). The relation \(\Re\mathcal A=0\) gives
+\[
+ b_a=P_0/Q_0,\qquad x_a=(P_0^2+Q_0^2)/Q_0<0,\qquad
+ b_t=a/Q_0,\qquad x_t=b+a b_a .
+\]
+At \(a_+\) the angle is zero. At \(a_-\) it is \(\pi\)
+for \(u\ge4\), and for \(u<4\) it is
+\(2\arctan(1/b_0)+2b_0/(1+b_0^2)<\pi\), where
+\(b_0=\sqrt{4/u-1}\). In the latter case the remaining boundary
+segment has \(a=0\). Consequently
+\[
+        \int a(x)^3\frac{dx}{2\pi}
+                =a_-^3+\frac3\pi\int_{a_-}^{a_+}a^2 x(a,u)\,da .
+\]
+For \(u\ne4\) the positive moving endpoints of the square root
+are simple. The inverse square-root singularities of the parameter
+derivatives are integrable. Differentiation cancels the lower
+endpoint contribution against the derivative of \(a_-^3\).
+Using \(x_t=b+a b_a\) and integrating by parts gives
+\begin{equation}\label{eq:sharp-circle-int}
+  H''(u)=\frac1{2u^2}-
+     \frac1{2\pi}\int_{a_-}^{a_+}a^2\sqrt{2a\coth(ua/2)-a^2-1}\,da .
+\end{equation}
+The change of variable \(y=\sqrt u\,a\) gives \eqref{eq:sharp-V}.
+The right side extends continuously to \(u=4\) by dominated
+convergence. The same holds for \eqref{eq:sharp-circle-cube} by
+its level-set formula. Thus \(H'\) is differentiable at \(4\)
+with the stated derivative.
+
+\subsection{The line}
+
+Fix \(u=-v<0\), set \(t=v/2\), and now write
+\[
+       F(z)=\int\frac{z+e^x}{z-e^x}\,d\mu(x),\qquad
+       z=\frac{F+1}{F-1}\exp(tF).
+\]
+The inverse relation follows at infinity from
+\eqref{eq:sharp-moments}, then throughout the upper half-plane
+by analytic continuation since \(\Im F<0\). On the upper lip
+\(z=e^x+i0\) write \(F=A-iB\). For \(x>0\) in the interior
+of the support one has
+\begin{equation}\label{eq:sharp-line-param}
+   A^2=1-B^2+2B\cot(tB),\qquad
+   x=tA+\frac12\log\frac{(A+1)^2+B^2}{(A-1)^2+B^2}.
+\end{equation}
+Here \(A>0,\ 0<B<B_*<\pi/t\). The expression for \(A^2\)
+is strictly decreasing on \(0<B<\pi/t\), with unique zero \(B_*\).
+
+To check the parameterization put
+\(\mathcal A(F)=tF+\log((F+1)/(F-1))\). The inverse branch
+starting at large positive \(z\) uses
+\(1<F<A_0=\sqrt{1+2/t}\) and ends at the simple critical point
+\(A_0\), where \(\mathcal A''(A_0)>0\).
+Continuation from the upper half-plane gives a square root with
+negative imaginary part on the inner side. The angle of
+\((F+1)/(F-1)\) equals \(tB\) and its cotangent is
+\((A^2+B^2-1)/(2B)\), proving \eqref{eq:sharp-line-param}.
+For \(A,B>0\), \(\mathcal A'=t-2/(F^2-1)=P_0+iQ_0\)
+has \(Q_0<0\). From \(\Im\mathcal A=0\) we get
+\[
+ A_B=P_0/Q_0,\qquad x_B=(P_0^2+Q_0^2)/Q_0<0,\qquad
+ A_t=B/Q_0,\qquad x_t=A+B A_B .
+\]
+Thus \(x\) decreases to zero at \(B_*\) with no intermediate
+singularity of the inverse. At \(A=0\) the inverse is regular.
+Symmetry completes the description for \(x<0\).
+The continuous boundary values and Stieltjes inversion give
+\(d\mu(x)=B(x)\,dx/(2\pi)\).
+
+Here \(U=A/2\) by \eqref{eq:sharp-vel}. Indeed take
+\(\Re F(e^x+i\varepsilon)/2\) first and symmetrize the kernel
+\[
+          \frac{e^{2x}-e^{2y}+\varepsilon^2}
+                       {2((e^x-e^y)^2+\varepsilon^2)} .
+\]
+The term with \(\varepsilon^2\) tends to zero in the double
+integral since \(\mu\) has no atoms, and the other symmetrized
+term is uniformly bounded.
+Finally \(\int_{\mathbb R}\Im(F^3-F)(e^x+i0)\,dx=0\).
+Indeed \((F^3-F)\,dz/z\) is holomorphic off the positive cut and
+regular at zero and infinity, with \(F(0)=-1,\ F(\infty)=1\).
+Its integral around the cut vanishes and the two boundary values
+are conjugate. Thus \(3\int A^2\,d\mu=1+\int B^2\,d\mu\).
+By \eqref{eq:sharp-S} and \eqref{eq:sharp-disc} we obtain
+\[
+ \frac d{dv}H(-v)=-\frac1{2v}+
+             \frac16\int_{\mathbb R}B(x)^3\frac{dx}{2\pi}.
+\]
+Here the integral equals
+\((3/\pi)\int_0^{B_*} B^2 x(B,v)\,dB\). Differentiating and
+using \(x_t=A+B A_B\) gives
+\[
+ H''(-v)=\frac1{2v^2}
+       -\frac1{2\pi}\int_0^{B_*} B^2\sqrt{1-B^2+2B\cot(vB/2)}\,dB.
+\]
+The substitution \(y=\sqrt v\,B\) proves the second case
+of \eqref{eq:sharp-V}.
+
+
+\subsection{Convergence through zero and the coefficient profile}
+
+In either flow $S'''\ge0$. Indeed expanding the squares in
+$B=2\sum_i w_i^2$ and applying the cotangent or hyperbolic
+cotangent addition law on every triple gives
+$B=4\sum_{i<j}K(b_i-b_j)\mp n(n^2-1)/6$, with the upper sign
+on the circle. Since the Jacobian of $w$ is symmetric,
+$\nabla B=4\dot w$, and $S'=B$ gives
+$S'''=D^2B[w,w]+4\|\dot w\|^2$. Finally
+$K''=2K^2+4f^2K>0$. Thus the functions
+\(v\mapsto n^{-3}S'(v/n)\) are convex for \(v>0\).
+We have shown their pointwise convergence to continuously
+differentiable functions. The derivatives converge by squeezing
+between the two secant slopes, then letting the length of the
+secants tend to zero. Monotonicity and continuity of the limiting
+derivative give uniform convergence on compact subintervals.
+By \eqref{eq:sharp-disc} this proves local uniform convergence of
+\(H_n''\) to \eqref{eq:sharp-V} off zero.
+
+At zero \cite{Min} gives a fixed complex disk
+on which the logarithms defining \(H_n\), chosen to vanish at
+zero, are analytic with uniformly bounded real part from above.
+Borel--Carath\'eodory and Cauchy's estimates give uniform bounds
+through the third derivative on a smaller disk. Thus convergence
+of the second derivatives extends across zero by equicontinuity.
+Since \(H_n(0)=0\) and the first derivatives converge at each
+nonzero point, integration gives convergence in \(C^2_{\rm loc}\)
+to \(H\). By \eqref{eq:var}, \(V>0\). Equation~\eqref{eq:mean}
+gives
+\[
+     \min\{H'(u),1/6-H'(u)\}\le C/(1+|u|).
+\]
+As \(0\le H'\le1/6\) and \(H'\) is strictly increasing,
+this proves the stated range.
+
+To check $H'(0)$, recall from \cite{Min} that for $u>0$
+the scaled angles $r_i(u)=b_i(u/n)/\sqrt u$ extend analytically
+to $u=0$. Their initial values $x_i$ are the zeros of the monic
+probabilists' Hermite polynomial scaled by $1/\sqrt n$.
+They satisfy $n^{-1}\sum_{j\ne i}(x_i-x_j)^{-1}=x_i/2$.
+Substitution in \eqref{eq:soc-flow} gives
+\[
+ u r_i'+r_i/2=\frac1n\sum_{j\ne i}\left(\frac1{r_i-r_j}
+                      -\frac{u}{12}(r_i-r_j)+O_n(u^2)\right).
+\]
+Differentiation at zero yields $r_i'(0)=-x_i/24$.
+Indeed the derivative of the reciprocal force at \(x\) is a
+negative semidefinite matrix taking \(x\) to \(-x/2\), and the
+first analytic correction is \(-x/12\). Thus at zero the
+derivative of \(S(u/n)-N\log u\), taken from the positive side,
+is
+\[
+   -\frac1{12}\sum_{i<j}\left(1+(x_i-x_j)^2\right)=-N/4,
+\]
+using \(\sum_i x_i=0,\ \sum_i x_i^2=n-1\) by the Hermite recurrence. Substitution into \eqref{eq:sharp-disc} gives
+\(T'(0)=L/4\).
+
+For the other central value set \(x=y^2\) and let \(J\) be
+the positive endpoint in \(x\) for sufficiently small \(|u|\).
+Uniformly for bounded \(x\),
+\[
+ G_u(\sqrt x)=4-u-x+ux/3-u^2x^2/180+O(u^3),
+               \qquad J=4+u/3+u^2/45+O(u^3).
+\]
+The quotient \(G_u(\sqrt x)/(J-x)\) is jointly analytic in
+\(x,u\) near \([0,4]\times\{0\}\) and is
+\(1-u/3+(J+x)u^2/180+O(u^3)\). Put \(x=JZ\), where \(Z\) has
+density \(8\sqrt{z(1-z)}/\pi\) on \((0,1)\). The integral in
+\eqref{eq:sharp-V} divided by \(\pi\) becomes
+\[
+ \frac{J^2}{16}\,
+ \mathbb E\sqrt{1-u/3+J(1+Z)u^2/180+O(u^3)}
+       =1-u^2/144+O(u^3)
+\]
+since \(\mathbb E Z=1/2\). This gives \(V(0)=1/288\) and also
+proves real analyticity there.
+
+If \(j/n^3\to\alpha\in(0,1/6)\), strict monotonicity and local
+uniform convergence of \(H_n'\) force \(ns_j\to u\) with
+\(H'(u)=\alpha\). Thus \(\sigma_j^2/n^4\to V(u)\).
+Equations \eqref{eq:curv}--\eqref{eq:coef} prove \eqref{eq:sharp-profile}
+since
+\[
+ \frac1{n^2}\log\frac{p_j}{P(1)}
+   =H_n(ns_j)-(ns_j)j/n^3+O(\log n/n^2).
+\]
+For edge sequences with \(k=o(n^3)\) and \(0<j<L\), we have
+by \eqref{eq:curv}
+\[
+     n^4 C_{n,r}(j)\asymp
+          \frac{n^4}{(k+r)(1+k/N)}\longrightarrow\infty .
+\]
+Consequently \eqref{eq:sharp-min} follows once we prove that
+\(V\) has the asserted unique maximum, by taking subsequences
+of minimizing indices and comparing with indices nearest to
+\(n^3 H'(u_*)\). This also proves the asserted uniformity in \(r\).
+
+
+\subsection{The singular term at the closing of the arc}
+
+Away from \(u=0,4\), the integral in \eqref{eq:sharp-V} has
+simple positive endpoints whenever they move. Changing linearly
+to a fixed integration interval and extracting the corresponding
+square-root factors prove real analyticity. The case \(u=0\)
+was just treated.
+
+Near \(u=4\) use the unscaled integral \eqref{eq:sharp-circle-int}.
+Only a small interval about \(a=0\) requires attention. Put
+\[
+  \delta=4/u-1,\qquad c=u/3-1,\qquad
+  2a\coth(ua/2)-a^2-1=\delta+c a^2+O(a^4).
+\]
+The substitution \(x=a\sqrt{c+O(a^2)}\), using the exact analytic
+even quotient after subtracting \(\delta\), gives
+\[
+   a^2\,da=\bigl(c^{-3/2}x^2+x^4 h_0(x^2,u)\bigr)\,dx
+\]
+with \(h_0\) analytic. Up to analytic terms the new upper endpoint
+can be taken as a fixed small \(\epsilon>0\).
+The integral with \(x^4h_0\) times \(\sqrt{(x^2+\delta)_+}\)
+is \(C^2\). Indeed in \(z=x^2\) the weight becomes
+\(\tfrac12 z^{3/2}h_0(z,u)\). Transfer up to two derivatives
+in \(\delta\) onto this weight by integration by parts. The
+weight and its first derivative vanish at zero, the second is
+\(O(z^{-1/2})\), and the upper boundary terms are smooth.
+Equivalently this follows by first smoothing the translated
+function \(\sqrt{(z+\delta)_+}\), which converges uniformly
+on compact intervals.
+
+For the remaining term the exact primitive on \(x^2+\delta>0\)
+is
+\[
+ \frac18\left(x(2x^2+\delta)\sqrt{x^2+\delta}
+        -\delta^2\log(x+\sqrt{x^2+\delta})\right).
+\]
+At the lower endpoint, \(0\) or \(\sqrt{-\delta}\), its value
+is \(-\delta^2\log|\delta|/16\). Thus the non-smooth term
+of the integral in \eqref{eq:sharp-circle-int} is
+\(c^{-3/2}\delta^2\log|\delta|/16\).
+Since \(c(4)=1/3\) and \(\delta=-(u-4)/u\), this proves
+\eqref{eq:sharp-cusp}, absorbing terms proportional to
+\((u-4)^3\log|u-4|\) into the \(C^2\) remainder.
+The claim for \(I\) follows from \(I''(\alpha)=-1/V(u)\).
+Indeed the local inverse satisfies
+\(u-4=(\alpha-H'(4))/V(4)+O((\alpha-H'(4))^2)\)
+and is \(C^2\), so the quadratic logarithmic term persists
+with a nonzero coefficient in \(I''\).
+This proves Corollary~\ref{cor:sharp-regular}.
+
+\section{The unique maximizer of the variance}
+\subsection{A bound through the transition}
+
+We first prove \(V(u)\le3/250\) on \(u\le4\).
+For \(u\le-13/2\) this follows from \(V(u)\le1/(2u^2)\).
+On the remaining interval write \(g(x)=G_u(\sqrt x)\), where
+\(G_u\) is defined in Theorem~\ref{th:sharp-gap}. Use
+\[
+ J=\begin{cases}
+     4+u/3&-13/2\le u\le0,\\
+     4+u/3+u^2/45&0\le u\le4,
+   \end{cases}\qquad w=uJ,\qquad a_k=4\pi^2 k^2 .
+\]
+In this subsection \(J\) is an auxiliary endpoint of integration.
+The partial fractions for the cotangent give
+\[
+       g(x)=4-u-x+8ux\sum_{k\ge1}\frac1{a_k+ux}
+               \qquad (0\le x\le J).
+\]
+All denominators are positive, since \(w\ge-12\) when \(u<0\).
+For the endpoints define
+\[
+\begin{aligned}
+ E_-&=4-u-J+w/3-\frac{w^2}{180(1+w/39)},\\
+ E_+&=4-u-J+w/3-w^2/180+
+             8w^3\sum_{b\in\{79/2,158\}}\frac1{b^2(b+w)}.
+\end{aligned}
+\]
+For \(u\le0\), \(g(J)\ge E_-\), and for \(u\ge0\),
+\(g(J)\ge E_+\). Indeed \(8\sum a_k^{-1}=1/3\) and
+\(8\sum a_k^{-2}=1/180\). For \(w\le0\) use
+\(1+w/a_k\ge1+w/39\) in the quadratic remainder. For \(w\ge0\)
+keep the first two terms of the positive cubic remainder and use
+\(a_1<79/2\), \(a_2<158\). Both \(E_\pm\) are nonnegative on
+their respective intervals, as checked below.
+
+Consider the divided difference
+\[
+ h(x)=\frac{g(x)-g(J)}{J-x}
+      =1-8u\sum_{k\ge1}\frac{a_k}{(a_k+ux)(a_k+w)} .
+\]
+It is nondecreasing and, for \(u\ge0\), concave. In the latter case
+\(h(J)-h(0)=8u^2 J\sum_{k\ge1}(a_k+w)^{-2}\). Define
+\[
+     B=0 \quad(u\le0),\qquad
+     B=8u^2 J\sum_{b\in\{79/2,158\}}\frac1{(b+w)^2}
+                      \quad(u\ge0).
+\]
+Since \(g(J)\ge0\) we get
+\[
+     g(x)\ge (J-x)\left(\frac{4-u}{J}+B\frac{x}{J}\right)
+                         \qquad (0\le x\le J).
+\]
+Use \(x=y^2=Jz\) in \eqref{eq:sharp-V}. For \(Z\) of density
+\(8\sqrt{z(1-z)}/\pi\) on \((0,1)\),
+\[
+\begin{split}
+ \frac1\pi\int_0^{R_u}y^2\sqrt{(G_u(y))_+}\,dy
+   &\ge\frac{J^2}{16}\,
+             \mathbb E\sqrt{(4-u)/J+BZ}\\
+   &\ge \frac{J^2}{16}\sqrt{(4-u)/J+(23/50)B}.
+\end{split}
+\]
+The last bound is Jensen's inequality for the Euclidean norm of
+\((\sqrt{(4-u)/J},\sqrt B\,\sqrt Z)\), since
+\((\mathbb E\sqrt Z)^2=(32/(15\pi))^2>23/50\).
+In both cases
+\[
+      W=\frac{J^4}{256}\big((4-u)/J+(23/50)B\big)
+                         -(1-3u^2/125)^2\ge0 .
+\]
+This implies the required upper bound on \(V\) by
+\eqref{eq:sharp-V}, with \(u=0\) covered by continuity.
+
+We specify the elementary polynomial checks used here. In the
+negative case put \(z=-u\) and \(R=13/2\). In the positive case
+put \(z=u\), \(R=4\) and \(T_0=(79/2+w)(158+w)\). For a polynomial
+\(p(z)=\sum p_i z^i\) of degree \(d\), define
+\[
+     c_j=\sum_{i=0}^j p_i R^i \binom{d-i}{j-i},
+      \qquad (1+t)^d p(Rt/(1+t))=\sum_{j=0}^d c_j t^j.
+\]
+In each row of the table the coefficients before index \(j_0\)
+vanish. The last column is a lower bound for all \(c_j\) with
+\(j_0\le j\le d\), obtained by substitution in this finite sum.
+\[
+\begin{array}{c|r|r|r}
+ p&d& j_0&\text{lower bound}\\ \hline
+ (1+w/39) E_-&4&2&0.938\\
+ W\ (u=-z)&4&2&0.252\\
+ T_0 E_+&12&3&122\\
+ T_0^2 W\ (u=z)&19&2&2037000
+\end{array}
+\]
+Thus the polynomials and the corresponding rational functions
+are nonnegative on the stated intervals.
+
+\subsection{Above the transition}
+
+For \(u>4\) the inversion formula \eqref{eq:sharp-moments}
+also gives
+\[
+  m_k=-\frac1{ku}[z^k]A_k(z),\qquad
+             A_k(z)=\exp\left[-\frac{ku}2\frac{1+z}{1-z}\right].
+\]
+Indeed substitute \(w=z/(1-z)\) in coefficient extraction and use
+\(A_k'=-ku A_k/(1-z)^2\). On a circle of radius \(r<1\)
+sufficiently close to \(1\), the coefficient bound has geometric
+factor \(r^{-1}\exp[-u(1-r)/(2(1+r))]<1\). Thus the moments
+decay exponentially, locally uniformly for \(u>4\), even after
+any fixed number of differentiations.
+Expanding the cube in \eqref{eq:sharp-circle-cube} and using the
+limiting moment recursion gives
+\[
+ H'=-\frac1{2u}+\frac16+\sum_{k\ge1}m_k^2+
+                     \sum_{i,j\ge1}m_{i+j}m_i m_j
+   =-\frac1{2u}+\frac16-\sum_{k\ge1}\left(\frac{m_k^2}k\right)'.
+\]
+Set
+\[
+   g_k=m_k^2/k,\qquad B_k=-u^3g_k''',\qquad
+   V=\frac1{2u^2}-\sum_{k\ge1}g_k'',\qquad
+   u^3 V'=-1+\sum_{k\ge1}B_k .
+\]
+Since \(\partial_u^2 A_k=k^2 A_k/4-(k/u)z\partial_z A_k\),
+we have \((u m_k)''=k^2(1/4-1/u)u m_k\).
+Write \(z=(-1)^{k-1}u m_k(u)\), \(q=k^2(1/4-1/u)\),
+\(a=-uz'/z,\ b=u^2q,\ c=u^3q'=k^2u\).
+Then \(z''=qz\), \(z>0\), \(z'<0\) on \(u>4\).
+Indeed positivity and decrease hold near infinity by the polynomial
+formula for \(m_k\), and convexity while \(z>0\) propagates both
+inequalities to the left. Also \(a^2\ge b\), since
+\((z'^2-qz^2)'=-q'z^2<0\) and \(z'^2-qz^2\) tends to zero at
+infinity. Thus \(g_k''>0\). Differentiating \(g_k=z^2/(ku^2)\)
+and using \(z''=qz\) gives
+\begin{align}
+  B_k/g_k&=8ba-2c+12(a^2+b)+36a+24,\label{eq:sqmax-B}\\
+ -uB_k'/g_k
+   &=8b(b+a^2)+40ba+36(a^2+b)+84a+48-c(14+12a).
+                               \label{eq:sqmax-Bprime}
+\end{align}
+Since \(b=c(u-4)/4\), the first identity gives \(B_k>0\)
+for \(u\ge22/5\). For \(u\ge5\), \(k\ge2\), one has
+\(b\ge c/4\), \(c\ge20\). The second right side is bounded
+below by
+\[
+        c^2/2-5c+2c(a^2-a)>0 .
+\]
+Also \(B_1=u^3e^{-u}\) decreases for \(u>3\). Hence \(u^3 V'\)
+is strictly decreasing for \(u\ge5\) and tends to \(-1\), by
+dominated convergence.
+
+It remains to compare the parts of the graph between \(4\) and
+\(5\). The first three expressions are \(B_k=e^{-ku}P_k(u)\),
+where
+\[
+ \frac{P_1}{u^3}=1,\quad
+ \frac{P_2}{u^3}=4u^2-20u+22,\quad
+ \frac{P_3}{u^3}=\frac{81}4 u^4-162u^3+432u^2-450u+153.
+\]
+On \(4\le u\le22/5\),
+\[
+      V(u)\le \frac1{2u^2}-e^{-u}-(2u^2-8u+7)e^{-2u}<3/250.
+\]
+In fact the middle expression increases, since its derivative
+times \(u^3\) equals \(-1+B_1+B_2>0\) there, and its value at
+\(22/5\) is less than \(3/250\).
+
+On \(22/5\le u\le5\), both \(B_2\) and \(B_3\) are concave.
+For a direct check apply the same coefficient test as above to
+\(-(\partial_u-k)^2 P_k\), with \(u=22/5+z,\ R=3/5\).
+The degrees are \(5,7\), and the smallest transformed coefficients
+are \(940\) and \(65103.75\), respectively. Checking endpoints gives
+\[
+        B_1>0.842,\qquad B_2>0.124,\qquad B_3>0.042.
+\]
+Together with \eqref{eq:sqmax-B} these yield \(V'>0\) throughout
+this interval. The estimates below give \(V(5)>3/250\), proving
+that the unique critical point in \(u>5\) is the unique global
+maximizer.
+
+\subsection{Enclosures}
+
+For \(u\ge5\) use radius \(r=2/5\) and
+\(\rho=43/50>(5/2)e^{-15/14}\).
+By the coefficient formula for \(m_k\), the absolute value of the
+\(j\)-th derivative of \(ku\, m_k\) is at most
+\((7k/6)^j\rho^k\). Consequently, for \(1\le j\le3\) and
+\(K\ge1\),
+\[
+    \sum_{k>K}|g_k^{(j)}(u)|
+       \le \frac{3^j(K+1)^{j-3}}{25}
+                              \frac{\rho^{2K+2}}{1-\rho^2}.
+\]
+Indeed in the product of two of the preceding coefficients with
+\(u^{-2}\), each of the at most three derivatives of the latter
+factor costs at most \(4/u\). The product rule gives a factor at
+most \((7k/3+4/u)^j\le(3k)^j\) for \(k\ge2\).
+For direct evaluation use the finite sum
+\[
+       e^{ku/2}m_k(u)=\frac1k\sum_{l=0}^{k-1}
+                             \binom{k}{l+1}\frac{(-ku)^l}{l!}.
+\]
+Take \(K=60\) at \(5\), and \(K=150\) at
+\(l=5.1080653860993,\ r=5.1080653860994\).
+For the exponential at a positive argument \(x<10\) use
+\[
+    E=\sum_{j=0}^{80}\frac{x^j}{j!},\qquad
+       E<e^x<E+\frac{x^{81}}{81!(1-x/82)},
+\]
+then raise the bounds to integer powers where necessary. This gives
+\[
+\begin{split}
+ &0.01214077<V(5)<0.01214078,\\
+ &2.55\cdot10^{-16}<V'(l)<2.56\cdot10^{-16},\qquad
+   -1.17\cdot10^{-16}<V'(r)<-1.16\cdot10^{-16}.
+\end{split}
+\]
+The same sums for \(H'(l),H'(r)\) bound \(H'(u_*)\) from either
+side. For the value of \(V\), use
+\(V(l)\le V(u_*)\le V(l)+(r-l)V'(l)\) by monotonicity of
+\(u^3 V'\) on this interval. All finite checks are reproduced
+in \texttt{certificate.py} using rational arithmetic.
+In particular $V''(u_*)<0$, since $(u^3 V')'$ is strictly
+negative on $[5,\infty)$ by the strict bounds above.
+The assertion on minimizing indices follows from
+\eqref{eq:sharp-profile} and uniqueness of the maximum, as explained above.
+This completes the proof of Theorem~\ref{th:sharp-gap}.
+\hfill\(\square\)
+
+
+
+\section{An expansion of the discriminant above the transition}
+\label{sec:full}
+We work on any compact subinterval of $4<u<\infty$.
+A complete expansion will mean an expansion in integer powers of
+$1/n$ with error $O_m(n^{-m-1})$ after the term of order $m$,
+for every fixed $m$. The analytic estimates below hold on complex
+neighborhoods of the compact sets under consideration. The neighborhoods
+can be made smaller when taking derivatives.
+
+Put
+\begin{align*}
+ Q_n(X;u)&=F_n(e^{-(n-1)u/(2n)}X,e^{u/n})
+       =\sum_{k=0}^n\binom nk e^{-u k(n-k)/(2n)}X^k,\\
+ D_n(u)&=\frac{(-1)^N}{n^n}\Disc_X Q_n(X;u)
+             =(1-e^{-u/n})^N e^{-L u/n}P(e^{u/n}).
+\end{align*}
+We use $F=F(e^{ix})$ from the circular transform, depending on $u$.
+For real $u>4$, $F$ has strictly positive real part on the
+whole circle. Set
+\[
+   a(x)=\Re F,\qquad D(x)=1+\frac u4(F^2-1),\qquad
+   \langle f\rangle=\frac1{2\pi}\int_{-\pi}^{\pi} f(x)\,dx .
+\]
+
+\begin{theorem}\label{th:analytic}
+On a fixed complex neighborhood of each compact subinterval of
+$(4,\infty)$, $D_n$ is zero-free for all sufficiently large $n$.
+The branch of $n^{-2}\log D_n$ real on that interval has a
+complete expansion in analytic functions. The first two terms
+on the real axis are
+\begin{equation}\label{eq:free-expand}
+       \frac{\log D_n(u)}{n^2}
+       =-\sum_{k\ge1}\frac{m_k(u)^2}{k}
+          +\frac{E_1(u)}{n}+O(n^{-2}),\qquad
+ E_1(u)=\left\langle a\log\frac{a}{|D|}\right\rangle .
+\end{equation}
+In particular $H_n'$ has a complete expansion with
+\begin{equation}\label{eq:mean-expand}
+      H_n'(u)=H'(u)+\frac{M_1(u)}n+O(n^{-2}),\qquad
+      M_1(u)=-\frac14+\frac1{2u}+E_1'(u).
+\end{equation}
+\end{theorem}
+
+The two saddles of the polynomial itself are familiar in
+Plancherel--Rotach asymptotics. See Li, Hu and Wang
+\cite[Theorem 3]{LHW} for the real-parameter analysis of the
+unitary Hermite polynomials. To calculate a discriminant we use
+an exact splitting into two analytic integrals. The splitting
+allows us to work at the zeros, differentiate in the parameter,
+and sum the logarithms of the derivatives with uniform errors.
+
+\subsection{Two analytic integrals}
+Put $z=e^{ix}$ and first take $u,x$ real. Gaussian integration
+of each monomial gives
+\begin{equation}\label{eq:qfull}
+ Q_n(-z;u)=\sqrt{\frac n{2\pi u}}\int_{\mathbb R}
+       e^{-nu/8-ny^2/(2u)}
+                   (e^{y/2}-ze^{-y/2})^n\,dy .
+\end{equation}
+For $\Re y>0$ put
+\[
+   \phi(y)=-u/8-y^2/(2u)+y/2+\log(1-ze^{-y}).
+\]
+At $y_0=u F/2=A+iB$ the derivative $\phi'$ vanishes, by
+$F=(1+ze^{-y_0})/(1-ze^{-y_0})$, and $-u\phi''(y_0)=D$.
+Both $A$ and $B$ depend on $x,u$ and $A$ is bounded below
+by a positive constant on the compact region considered.
+
+Along $y=t+iB$, $t>0$, the real part of the phase is, up to
+an additive constant,
+\[
+           -\frac{t^2}{2u}+\frac12\log(\cosh t-\cos(x-B)).
+\]
+Its unique maximum occurs at $t=A$ and is nondegenerate.
+Indeed the derivative divided by $t$ is
+\[
+           -\frac1u+\frac{\sinh t}{2t(\cosh t-c)},
+                  \qquad c=\cos(x-B).
+\]
+The fraction decreases strictly with strictly negative derivative,
+since its logarithmic derivative is bounded above by the one at
+$c=-1$, equal to $1/\sinh t-1/t<0$. Its limit at zero is at
+least $1/4$, and it tends to zero at infinity. This also shows that
+$\Re D>0$. The analytic implicit function theorem for the saddle
+therefore extends $F$ to a joint complex neighborhood of the real
+parameters. The extensions are periodic in $x$ and agree on
+overlaps by uniqueness. In this neighborhood $A,B$ denote the
+analytic continuations obtained from
+$A\pm iB=(u/2)F(e^{\pm ix})$.
+
+Let $I_n(x,u)$ be the integral in \eqref{eq:qfull}, with the same
+prefactor, on $y=iB+[0,\infty)$. Shifting the whole contour and
+reflecting its negative half gives the exact identity
+\begin{equation}\label{eq:split}
+            Q_n(-e^{ix};u)= I_n(x,u)+(-e^{ix})^n I_n(-x,u).
+\end{equation}
+The integrand is entire in $y$, the Gaussian controls both ends,
+and $B(-x,u)=-B(x,u)$. These facts justify the identity also
+on the complex neighborhood.
+
+Uniformly on a possibly smaller neighborhood, with
+$\psi(x,u)=\phi(y_0)$, we have
+\begin{equation}\label{eq:ione}
+ I_n(x,u)=e^{n\psi(x,u)}D(x)^{-1/2}
+             \left(1+\sum_{l=1}^m \frac{d_l(x,u)}{n^l}
+                                +O_m(n^{-m-1})\right)
+\end{equation}
+for every fixed $m$. The square root uses $\Re D>0$.
+Here are details justifying uniformity. For real parameters the
+modulus of the unpowered integrand away from a fixed small
+interval around $A$ is smaller than its maximum by a fixed factor,
+by compactness and Gaussian decay. This includes the endpoint
+$t=0$, where the unpowered integrand may vanish. Locally in the
+parameters fix a small interval around the original maximum.
+For complex parameters close enough translate its central portion
+to a segment $y_0+[-\delta,\delta]$, joining its ends to the
+original contour inside the region of strict loss. Outside that
+segment the loss persists by continuity and a common Gaussian
+tail estimate. On the segment
+$\Re(\phi(y_0+t)-\phi(y_0))\le-c_0 t^2$ by the nondegenerate
+Hessian. For example put $y=y_0+v/\sqrt n$ and expand
+\[
+ \exp\left(\frac{\phi(y_0+\lambda v)-\phi(y_0)}{\lambda^2}
+                   -\frac{\phi''(y_0)}2 v^2\right)
+\]
+at $\lambda=0$. On the circle $|\lambda|=c_1/(1+|v|)^3$
+this is bounded uniformly by Taylor's formula for $\phi$,
+for $c_1$ small. On $|v|\le n^{1/12}$, Cauchy's estimate
+at $\lambda=n^{-1/2}$ bounds the remainder after degree $2m+1$
+by $C_m n^{-m-1}(1+|v|)^{6m+6}$. The Gaussian is integrable
+against this polynomial, and the rest of the segment has
+exponentially small contribution in $n^{1/6}$. Odd terms integrate
+to zero. Gaussian integration gives \eqref{eq:ione}, with analytic
+coefficients determined by the saddle. Finitely many such
+neighborhoods suffice.
+
+
+\subsection{Sampling the zeros}
+Equation \eqref{eq:ione} gives a periodic analytic logarithm
+$C_n(x,u)=n^{-1}\log I_n(x,u)$ with a complete expansion beginning
+\[
+           C_n=\psi-\frac1{2n}\log D+O(n^{-2}).
+\]
+Indeed $|ze^{-y_0}|<1$ and $\Re D>0$ throughout a neighborhood,
+and the residual factor in \eqref{eq:ione} is close to one.
+For real parameters $C_n(-x,u)=\overline{C_n(x,u)}$.
+Define
+\[
+ B_n(x)=\frac{C_n(x,u)+C_n(-x,u)}2,\quad
+ Y_n(x)=x-i(C_n(-x,u)-C_n(x,u)),\quad a_n(x)=Y_n'(x)
+\]
+with the prime here denoting the $x$ derivative.
+Since $\partial_x\psi=-i(F-1)/2$ by stationarity, on the real axis
+\[
+        a_n=1-2\Im\partial_x C_n=a+O(1/n).
+\]
+In particular $Y_n$ is strictly increasing there for large $n$,
+with $Y_n(x+2\pi)=Y_n(x)+2\pi$. By \eqref{eq:split} the angles
+of the $n$ zeros of $Q_n(-e^{ix};u)$ modulo $2\pi$ are exactly
+the inverse images under $Y_n$ of
+\[
+       \omega_j=\frac{2\pi}{n}(j+\epsilon_n),\quad
+       0\le j<n,\qquad
+       \epsilon_n=\begin{cases}1/2&n\text{ even},\\0&n\text{ odd}.\end{cases}
+\]
+At such a point $x_j$,
+\[
+   |Q_n'(-e^{ix_j};u)|= n a_n(x_j)e^{n B_n(x_j)}
+\]
+with the derivative on the left in the polynomial variable.
+
+The inverses $\Theta_n=Y_n^{-1}$ extend holomorphically to a
+common strip around the real $\omega$-axis for $u$ in a common
+complex neighborhood of the compact parameter interval. Indeed
+$Y_n$ converges with derivatives to a lift of a circle diffeomorphism
+whose derivative is bounded below on the real compact set. Around
+each real inverse point of the limit choose a fixed small circle
+on which the limiting equation has no zero, with one simple zero
+inside. The same count holds for all nearby parameters and large
+$n$ by Rouch\'e's theorem. These branches agree on overlapping
+real intervals and hence agree on overlaps after shrinking the
+neighborhoods. Compactness and translation by $2\pi$ give the
+claim. We may also ensure that $\Re a_n$ stays positive.
+
+For real $u$, the monic discriminant formula and $D_n(u)>0$
+now give
+\[
+    \frac{\log D_n(u)}{n^2}=
+       \frac1n\sum_{j=0}^{n-1}
+       \left(B_n+\frac1n\log a_n\right)(\Theta_n(\omega_j)).
+\]
+The right hand side is analytic on a fixed neighborhood. Multiplying
+by $n^2$ and exponentiating therefore gives $D_n$ throughout this
+neighborhood by the identity theorem, proving nonvanishing.
+The periodic function sampled here is analytic and bounded on
+a common strip. Its average on the shifted grid differs from
+its integral average by $O(e^{-cn})$, since only Fourier modes
+divisible by $n$ survive and the coefficients decay exponentially.
+Changing variables on the real circle and extending analytically
+in $u$, we obtain
+\begin{equation}\label{eq:avgformula}
+      \frac{\log D_n(u)}{n^2}
+       =\langle a_n B_n\rangle+
+                \frac1n\langle a_n\log a_n\rangle+O(e^{-cn}).
+\end{equation}
+The same exponential bound in complex $u$ follows by applying
+the grid estimate before the change of variables. This proves
+existence of a complete expansion.
+
+\subsection{The term of order one in the logarithm per particle}
+For real $u>4$, $F$ and hence $D$ are analytic in $z$ through the
+closed disk. The extension at the circle was proved above, and
+$\Re D>0$ in the disk by the minimum principle. The function
+$\psi$ is also analytic there. In fact
+$ze^{-uF/2}=(F-1)/(F+1)$ has modulus less than one. Both $\psi$
+and $c=-\tfrac12\log D$ vanish at $z=0$ and have real Taylor
+coefficients. Write
+\[
+         \psi=-\sum_{k\ge1}\frac{m_k}k z^k,\qquad
+         c=\sum_{k\ge1} c_k z^k .
+\]
+The first formula follows from $\partial_x\psi=-i(F-1)/2$.
+Thus $\langle a\Re\psi\rangle=-\sum_{k\ge1}m_k^2/k$.
+At order $1/n$ the two terms in $\langle a_n B_n\rangle$
+contribute equally:
+\[
+     \langle a\Re c\rangle
+      =\langle (-2\Im\partial_x c)\Re\psi\rangle
+      =\sum_{k\ge1}m_k c_k .
+\]
+Adding the second term in \eqref{eq:avgformula} proves
+\eqref{eq:free-expand}. Finally
+\[
+ H_n'(u)=\frac{L}{n^3}-\frac{N}{n^3(e^{u/n}-1)}
+                    +\frac1{n^2}\frac d{du}\log D_n(u).
+\]
+Expand the first two terms and differentiate \eqref{eq:free-expand}
+by Cauchy's formula to obtain \eqref{eq:mean-expand}.
+This proves Theorem~\ref{th:analytic}.
+\hfill$\square$
+
+
+\section{Expansions for growing minors}\label{sec:growing}
+
+In this section $u$ ranges over any compact subinterval of
+$(4,\infty)$, and $1\le r\le Cn$ for any fixed $C$. Here the
+range of orders is local to the indicated saddles. We will use
+the global result of \cite{Min} to locate the minimum when
+$r\le cn$ for sufficiently small $c$.
+
+Write $V_n=H_n''$, $s=u/n$, $\sigma=n^2\sqrt{V_n(u)}$ and
+$j=n^3 H_n'(u)$. When $j$ is integral set
+\[
+ d_r=e^{-r(T(s)-sj)}\Delta_r(j),\qquad
+ a_r=\frac{\prod_{l=0}^{r-1}l!}{(2\pi)^{r/2}},\qquad
+ \mathcal F_r=\log(d_r\sigma^{r^2}/a_r).
+\]
+In particular $\mathcal F_0=0$.
+
+\begin{proposition}\label{prop:series}
+For all sufficiently large $n$ these determinants are positive.
+For every fixed $m\ge1$,
+\begin{equation}\label{eq:minor-series}
+ \mathcal F_r=\sum_{l=1}^m n^{-2l} P_{l,n}(r,u)
+           +O_{m,C}\left(r^2\left(\frac r{n^2}\right)^{m+1}\right)
+\end{equation}
+uniformly at the indicated lattice points. Each $P_{l,n}$ is
+a polynomial in $r$ of degree at most $l+2$, with zero constant
+term and only powers of the parity of $l$. Its coefficients
+are analytic on a fixed complex neighborhood in $u$, with
+complete expansions in $1/n$. They depend on $n$ only through
+$H_n^{(k)}(u)$ for $2\le k\le 2l+2$ and through $1/n^2$.
+\end{proposition}
+
+\subsection{An analytic parameter in the integral}
+
+For $u$ in a sufficiently small common complex neighborhood,
+put $v=V_n(u)$, using the square root positive on the real
+interval. For a complex variable $\eta$ define
+\[
+ W_\eta(y)=
+ \frac{H_n(u+i\eta y/\sqrt v)-H_n(u)-i\eta y H_n'(u)/\sqrt v}{\eta^2},
+ \qquad h=\frac{\eta}{2n\sqrt v},\qquad
+ s_h(y)=\frac{\sin(hy)}h .
+\]
+At zero use the removable values $W_0(y)=-y^2/2$, $s_0(y)=y$.
+By Theorem~\ref{th:analytic} the formula for $W_\eta$ uses only
+an integral of $H_n'$ in a common neighborhood and
+\[
+              |W_\eta(y)+y^2/2|\le C_0|\eta|\,|y|^3
+                            \qquad (|\eta y|\le c_0).
+\]
+Let $A=\log n$ and let
+\[
+ Z_m^{(r)}=r^{-m^2/2}(2\pi)^{m/2}\prod_{j=1}^m j!,\qquad
+ J(\eta)=\frac1{Z_r^{(r)}}\int_{[-A,A]^r}
+   \exp\left(r\sum_{j=1}^r W_\eta(y_j)\right)
+                 \prod_{j<k}s_h(y_j-y_k)^2\,dy .
+\]
+At $\eta_0=\sqrt r/n$ and real saddles, $J(\eta_0)$ is the
+restriction of $d_r\sigma^{r^2}/a_r$ to this box. In fact,
+by the Fourier determinant formula \cite[Lemma 1]{Kat}
+or \cite[Section 11]{Min}, the full expression is the same
+integral on $[-\pi\sigma/\sqrt r,\pi\sigma/\sqrt r]^r$ with
+each one-variable factor given by
+\[
+    e^{-ij\sqrt r y/\sigma}
+                    P(e^{s+i\sqrt r y/\sigma})/P(e^s).
+\]
+On the box this agrees with $\exp(r W_{\eta_0}(y))$.
+
+\begin{lemma}\label{lem:uniformlog}
+For some fixed $b>0$ and all large $n$, the branch of
+$\log J(\eta)$ real at zero exists and is even in $\eta$, with
+\[
+      |\log J(\eta)|\le C_1 r^2\qquad (|\eta|\le b/A)
+\]
+uniformly on the indicated complex neighborhood in $u$.
+For real saddles with integer $j$, $J(\eta_0)>0$ and
+$d_r\sigma^{r^2}/a_r=J(\eta_0)(1+O(e^{-c_1 r A^2}))$.
+\end{lemma}
+
+
+\begin{proof}
+We explain the uniformity in the extra parameter using the
+contour estimates of \cite[Section 11]{Min}. Fix $b$ so small
+that $\Re W_\eta(y)\le-y^2/3$ for real $|y|\le A$.
+Also $|s_h(y)|\le |y|e^{|hy|}$. On any fixed complex disk
+$W_\eta(y)=-y^2/2+o(1)$ and $h=o(1)$ uniformly.
+For bounded $r$ the integral converges to one by dominated
+convergence on the expanding box. The complement in the full
+real-saddle integral has the stated bound by
+\eqref{eq:localfour} and a polynomial bound on the differences.
+
+For $r\to\infty$, take $B>4$ sufficiently large and fixed.
+Use the analytic form of the transport equation
+\cite[Section 1.6]{GS} and the notation of \cite[Section 11]{Min}
+with semicircle probability measure $\mu$ on $[-2,2]$,
+\[
+ W_\eta(f(t))+t^2/2+2\int K(t,w)d\mu(w)=\ell,\qquad
+ K(t,w)=\log\frac{s_h(f(t)-f(w))}{t-w}.
+\]
+The contraction there on a disk of radius $8B$ gives
+$f(t)=t+o(1)$, $\ell=o(1)$, $K=o(1)$ on the bidisk of radius
+$2B$. The contraction estimates use absolute values and the
+power series of $\sin z/z$ at zero and hold for complex $h$.
+The solution is analytic in the parameters by uniform iteration.
+Conjugation symmetry is needed only to conclude reality of the
+answer for real parameters.
+
+In every variable replace $[-B,B]$ by $f([-B,B])$ and the
+two straight connectors. All deformations stay in the analytic
+domain for large $n$. Set $c_\eta=\ell-\iint K\,d\mu\,d\mu$.
+For $m$ variables on the central arc the Gaussian comparison
+in \cite[Section 11]{Min} gives the following two estimates,
+including the differences between those variables and their
+Jacobians. For $m=r$ the integral divided by
+$Z_r^{(r)} e^{r^2 c_\eta}$ is $1+o(1)$. For $0\le m<r$ the
+absolute integral is bounded by
+\[
+   C_B Z_m^{(r)}
+        \exp\{r^2\Re c_\eta+o(1)(r-m)r\}.
+\]
+Indeed the residual exponent is $\iint K\,d\Lambda_m d\Lambda_m$,
+where $\Lambda_m$ is the empirical counting measure minus
+$r\mu$. The uniform exponential moment bound there uses
+$\sup|K|=o(1)$ on the bidisk and holds also for complex kernels.
+
+Order the remaining $r-m$ variables by decreasing
+$R=\max(B,|y|)$. For one with $q$ successors, counting the
+central variables as successors, its squared differences cost
+at most $(C_2R)^{2q}$ since $|h|A=O(1/n)$. Its exponential
+factor has modulus at most $e^{-c r R^2}$ also on the
+connectors by local convergence. After dropping the order
+constraint the integral for this variable costs at most
+\[
+           C_3^{q+1} r^{-q-1/2} q!\,e^{-c' r B^2}
+\]
+by Gaussian moments, with absolute constants for large fixed $B$.
+The factor $r!/m!$ for the ordering, times $Z_m^{(r)}/Z_r^{(r)}$
+and $\prod_{q=m}^{r-1}r^{-q-1/2}q!$, is $(2\pi)^{-(r-m)/2}$.
+Thus all terms with $m<r$ cost $O(e^{-c''rB^2})$ relative
+to $|e^{r^2c_\eta}|$ by taking $B$ sufficiently large. This
+proves $J(\eta)=e^{r^2c_\eta}(1+o(1))$ uniformly. Since $c_\eta=0$
+at $\eta=0$, the desired branch is
+$r^2c_\eta+\operatorname{Log}(J(\eta)e^{-r^2c_\eta})$
+with the second logarithm taken near one. Evenness follows by changing all $y_j$ to $-y_j$.
+At real parameters conjugation gives reality of $J$ by the
+same reflection, hence positivity by continuity.
+
+For $\eta=\eta_0$ and real $u$ the same counting argument
+applies to the omitted part of the full integral. At least one
+variable has $|y|\ge A$. For $A\le |y|\le n/\sqrt r$ use
+\eqref{eq:localfour} to gain $e^{-c r A^2}$ in the first
+variable's estimate, reducing $c$ if necessary. Beyond
+$n/\sqrt r$ the cost is $\exp(-c n^2+O((q+1)\log n))$,
+sufficient for the same gain since $r\le Cn$. All remaining
+external variables have at least the fixed cutoff $B$.
+This proves the relative estimate.
+\end{proof}
+
+
+\subsection{The polynomial coefficients}
+
+\begin{proof}[Proof of Proposition~\ref{prop:series}]
+Expand $\log J$ through degree $2m+2$ in $\eta$ and evaluate at
+$\eta_0$. By Lemma~\ref{lem:uniformlog} and Cauchy's inequality,
+the remainder is
+\[
+   O_m\bigl(r^2(r/n^2)^{m+2}(\log n)^{2m+4}\bigr)
+             =O_{m,C}\bigl(r^2(r/n^2)^{m+1}\bigr).
+\]
+At each fixed degree one can replace the box by the whole space
+in the Taylor coefficients of the integral at zero. The error
+in each coefficient, also after taking the formal logarithm, is
+$O_m(e^{-c r A^2})$ for a possibly smaller $c>0$.
+Indeed these coefficients before taking the logarithm are
+Gaussian expectations of polynomials bounded by a fixed power
+of $1+r+\max|y_j|$ times a constant. The bound
+$\mathbb P(\max|y_j|\ge t)\le e^{-c r t^2}$ for $t\ge A$
+follows from the Gaussian estimate in \cite[Section 11]{Min}.
+The constant term changes from $1+O(e^{-c r A^2})$ to one.
+
+For the full Gaussian expectations put $Y_j=\sqrt r\,y_j$,
+$\lambda=\eta/\sqrt r$. The $Y_j$ have the eigenvalue law
+of a standard Gaussian Hermitian matrix $Y$ with density
+proportional to $e^{-\operatorname{tr}Y^2/2}$. The formal
+logarithm to compute is
+\begin{equation}\label{eq:wick}
+\log\mathbb E\exp\left\{
+  \sum_{k\ge3}\lambda^{k-2}
+       \frac{i^kH_n^{(k)}(u)}{k!\,v^{k/2}}\operatorname{tr}Y^k
+  + \sum_{a,b=1}^r \log\operatorname{sinc}
+       \left(\frac{\lambda(Y_a-Y_b)}{2n\sqrt v}\right)
+                     \right\}.
+\end{equation}
+Here $\operatorname{sinc} z=\sin z/z$ and $v=V_n(u)$.
+Define $P_{l,n}$ to be the coefficient of $\lambda^{2l}$.
+Only finitely many terms enter each coefficient, and
+$\lambda=1/n$ at $\eta=\eta_0$.
+
+The use of Gaussian pairings to organize the logarithm by genus
+is classical in matrix models. For related expansions and map
+enumeration see \cite{EM,GM}. We include the degree bound since
+the sine factors give double traces. Expand the second sum
+in products of two traces, allowing $\operatorname{tr}Y^0=r$.
+Use Gaussian pairings with
+$\mathbb E Y_{ab}Y_{cd}=\delta_{ad}\delta_{bc}$.
+A trace is represented by a disk with one interval on its
+boundary for each matrix entry in cyclic order. Pairing two
+entries joins their intervals with an untwisted band, since
+the two indices are identified in reversed order. The number
+$F$ of boundary components equals the number of independent
+indices, so the contribution has a factor $r^F$. An empty
+disk contributes one boundary. Taking the logarithm keeps
+precisely the pairings connected after grouping the two disks
+of each double trace. Indeed the weight is multiplicative
+over the components on the labeled terms of the exponent.
+Summing over partitions of those labels exponentiates the
+connected sum, by the factorials in the exponential series.
+
+With $t$ single traces and $d$ double traces, the number of
+bands is $E=l+t$. Before grouping, the number $p$ of connected
+components is at most $d+1$. Capping the boundaries gives closed
+oriented surfaces of total genus $g\ge0$, hence
+\[
+        (t+2d)-E+F=2p-2g,\qquad
+        1\le F=l-2d+2p-2g\le l+2 .
+\]
+This proves the polynomial and parity assertions. All coefficients
+are uniformly bounded and have the asserted analytic expansions
+by Theorem~\ref{th:analytic}. In particular the term of index
+$m+1$ can be absorbed in the stated error. This proves the
+proposition.
+\end{proof}
+
+
+\section{Finite corrections and the minimizing lattice point}
+\label{sec:rounding}
+
+\subsection{The expansion of the gap}
+
+Write $x=j/n^3$ and let $H_n'(U_n(x))=x$, $H'(U(x))=x$.
+We work in a compact subinterval of $(H'(4),1/6)$.
+By Theorem~\ref{th:analytic}, $U_n$ has a complete expansion
+beginning with $U$. Indeed at each successive order the
+unknown coefficient is multiplied by $V(U(x))>0$.
+The uniform expansion on a smaller complex neighborhood
+follows from local analytic inversion, or by applying
+Rouch\'e's theorem on small circles around the simple limiting
+solutions and integrating the logarithmic derivative.
+Set
+\[
+  v_n(x)=V_n(U_n(x)),\qquad I_n(x)=H_n(U_n(x))-xU_n(x),
+                 \qquad I_n''(x)=-1/v_n(x).
+\]
+Here $I_n$ with a single argument is the exponent at the saddle.
+Let $\partial$ denote $d/dx$. We prove a complete expansion,
+uniformly at the grid points $x$ and for $1\le r\le Cn$, of
+the form
+\begin{equation}\label{eq:grid}
+  n^4 C_{n,r}(j)=g_0(x)+\sum_{l=1}^m n^{-l} g_l(x,\rho)
+                     +O_{m,C}(n^{-m-1}),\qquad g_0=1/V(U(x)),
+   \qquad \rho=r/n,
+\end{equation}
+where $g_l$ is analytic in $x$ and polynomial of degree
+at most $l$ in $\rho$.
+
+In fact, up to terms independent of $x$, the logarithm of
+$\Delta_r(j)$ is
+\[
+       r n^2 I_n(x)-\tfrac12 r^2 \log v_n(x)
+                   +\mathcal F_r(U_n(x)).
+\]
+Use the second difference $\delta_j^2$ in $j$ with step one,
+hence step $n^{-3}$ in $x$. In
+\[
+  D=-\frac{n^4}r\delta_j^2 \log\Delta_r(j),\qquad
+  n^4 C_{n,r}(j)=\frac{n^4}r(1-e^{-rD/n^4}),
+\]
+one may first expand $\mathcal F_r$ to arbitrarily high order
+by Proposition~\ref{prop:series}, then difference only smooth
+coefficients. More explicitly, after truncation at $m+6$ in
+\eqref{eq:minor-series} the error in $D$ is
+$O(n^4 r (r/n^2)^{m+7})=O_{m,C}(n^{-m-2})$.
+For the smooth terms the operator $n^6\delta_j^2$ has expansion
+$\partial^2+n^{-6}\partial^4/12+\cdots$ by Taylor's theorem.
+A monomial $n^{-2l}r^p$ in $\mathcal F_r$ thus contributes
+starting at $n^{-(2l+3-p)}\rho^{p-1}$, with $1\le p\le l+2$.
+The term from $\log v_n$ starts at order $\rho/n$ and
+$r/n^4=\rho/n^3$. This proves \eqref{eq:grid} including the
+degree bounds.
+
+Here is an explicit formula through the order needed for
+rounding. Put $s_0=r/n^2$ and
+\[
+    A_n=\partial^2\log v_n,\qquad
+    a_n=\frac{v_n A_n}{12},\qquad
+    b_n=-\frac{v_n}{12}\partial^2 a_n-\frac{v_n^2 A_n^2}{96}.
+\]
+Then
+\begin{equation}\label{eq:explicitgrid}
+  n^4 C_{n,r}(j)=\frac1{v_n}+\frac{s_0}2 A_n
+       -s_0^2\partial^2 a_n-s_0^3\partial^2 b_n
+       -\frac{s_0}{2n^2v_n^2}+O_C(n^{-4}).
+\end{equation}
+To see this, write $\widetilde a_n,\widetilde b_n$ for the
+coefficients of $r^3,r^4$ respectively in $P_{1,n},P_{2,n}$
+at $U_n(x)$. The difference calculation just made proves
+\eqref{eq:explicitgrid} with tildes, since all lower powers in
+those two polynomials enter at order $n^{-4}$ or later.
+On the other hand Desnanot--Jacobi gives the exact identity
+\[
+ \delta_r^2\mathcal F_r=\log\bigl(n^4 v_n C_{n,r}(j)\bigr),
+ \qquad \delta_r^2\mathcal F_r=\mathcal F_{r+1}-2\mathcal F_r+
+                                                    \mathcal F_{r-1}.
+\]
+Here $a_{r-1}a_{r+1}/a_r^2=r$ for the Gaussian constants of
+Section~\ref{sec:growing}. Using \eqref{eq:minor-series}
+through $l=4$ on the left and the formula with tildes
+on the right gives
+\begin{align*}
+ 6s_0\widetilde a_n+12s_0^2\widetilde b_n
+ &=s_0 v_n A_n/2
+     -s_0^2(v_n\partial^2\widetilde a_n+v_n^2 A_n^2/8)+O(n^{-3}).
+\end{align*}
+Use $r=n,2n$ to separate the two powers of $s_0$. We get
+$\widetilde a_n=a_n+O(n^{-2})$ and
+$\widetilde b_n=b_n+O(n^{-1})$, also after differentiation.
+Indeed the functions have complete analytic expansions, and the
+vanishing of their indicated difference coefficients on limiting
+grid points is an identity on the interval, first for the
+$a_n$ comparison and then for $b_n$. This proves
+\eqref{eq:explicitgrid}.
+
+
+\subsection{From the smooth minimum to the grid}
+
+Theorem~\ref{th:sharp-gap} puts every minimizing index, for
+$1\le r\le cn$, in the interior of a fixed small neighborhood
+of $\alpha_*$. There $g_0''$ is bounded below by a positive
+constant, since $g_0''(\alpha_*)=-V''(u_*)/V(u_*)^4>0$.
+Denote the truncation of \eqref{eq:grid} at $m=6$ by
+$G(x,z,\rho)$ with $z=1/n$. It has a unique nearby minimum
+$X(z,\rho)$ analytic in $z$ near zero, uniformly for
+$0\le\rho\le c$, by the implicit function theorem and strict
+convexity. Its expansion is
+\[
+ X(z,\rho)=\alpha_*+\sum_{l=1}^3 z^l X_l(\rho)+O(z^4).
+\]
+The equation $G_x=0$ determines $X_l$ recursively with multiplier
+$g_0''(\alpha_*)$ at each order. Thus $\deg X_l\le l$, and
+\eqref{eq:explicitgrid} specifies all three polynomials via
+Theorem~\ref{th:analytic}.
+
+Let $x=j_{n,r}/n^3$ be a minimizing grid point and $h=n^{-3}$.
+Both neighbors are in our neighborhood for large $n$. By
+\eqref{eq:grid}, $G(x\pm h,z,\rho)-G(x,z,\rho)\ge-O(n^{-7})$.
+Taylor expansion and division by $h$ yield
+\[
+         |G_x(x,z,\rho)|\le (h/2)G_{xx}(x,z,\rho)+O(n^{-4}).
+\]
+The lower bound on $G_{xx}$ first gives
+$|x-X(z,\rho)|=O(h)$. Expanding the first derivative about
+the minimum and using bounded third derivatives then gives
+$|x-X(z,\rho)|\le h/2+O(n^{-4})$. This proves the rounding
+rule and shows that the value at the minimizing grid point
+differs from the smooth minimum by $O(n^{-6})$.
+
+To calculate the first terms put $V_1=M_1'$ from
+\eqref{eq:mean-expand}. At $\rho=0$, minimization in the
+$u$ variable to first order is that of
+$1/V(u)-z V_1(u)/V(u)^2$. Stationarity gives
+$u=u_*+z\delta_*+O(z^2)$ with
+$\delta_*=-V_1'(u_*)/V''(u_*)$. Substituting into $H_n'$ and
+the minimum gives $x_1,c_1$ below. At general $\rho$ the extra
+term in $g_1$ is $\tfrac\rho2\partial^2\log V(U(x))$.
+At $\alpha_*$ the second and third $x$ derivatives of
+$\log V(U(x))$ are $V''/V^3$ and $V'''/V^4$, respectively,
+since $V'(u_*)=0$. Thus the constants of Theorem~\ref{th:second}
+are, with all functions on the right evaluated at $u_*$,
+\begin{equation}\label{eq:corr}
+  x_1=M_1+V\delta_*,\qquad c_1=-V_1/V^2,\qquad
+  x_2=V'''/(2V''),\qquad c_2=V''/(2V^3).
+\end{equation}
+The last two formulas use the coefficient of $\rho$ in the value of
+$g_1$ and in $-\partial g_1/g_0''$, both at $\alpha_*$.
+The numerical enclosures follow in Section~\ref{sec:balls}.
+
+
+\subsection{Computing all the position polynomials}
+
+Here are formulas for reproducing the rounding rule. With
+$t=1/n$ write $H_n'=H'+tM_1+t^2M_2+t^3M_3+O(t^4)$.
+Use the notation of Section~\ref{sec:full}, $p=F^2-1$,
+$L_0=u/D$ and $h_j=\phi^{(j)}(y_0)$, where differentiation
+is in the integration variable. Then
+\[
+ h_3=Fp/4,\quad h_4=-(3F^2-1)p/8,\quad
+ h_5=F(3F^2-2)p/4,\quad h_6=-(15F^4-15F^2+2)p/8 .
+\]
+These follow by repeated differentiation of
+$(1+ze^{-y})/(1-ze^{-y})$ with respect to $y$.
+Expanding the exponential at the saddle as in \eqref{eq:ione}
+and using the Gaussian moments $(2k-1)!!L_0^k$ gives
+\begin{align*}
+ d_1&=h_4 L_0^2/8+5 h_3^2 L_0^3/24,\\
+ d_2&=h_6 L_0^3/48+
+     (35 h_4^2/384+7 h_3 h_5/48)L_0^4
+     +35 h_3^2 h_4 L_0^5/64+385 h_3^4 L_0^6/1152 .
+\end{align*}
+For $C_n=\psi+\sum_{l=1}^3 t^l b_l+O(t^4)$ we thus have
+$b_1=-\tfrac12\log D$, $b_2=d_1$, $b_3=d_2-d_1^2/2$.
+Write $a_n=a+\sum_{l=1}^3 t^l A_l+O(t^4)$ in the notation
+of the circle sampling formula. Since $z\partial_z F=p/(2D)$,
+\[
+      A_l=-2\Re(z\partial_z b_l)=-\Re\left(
+                                \frac pD\partial_F b_l\right)
+\]
+on the real circle. These local symbols $A_l$ refer to the
+angular density in this calculation.
+The functions $b_l$ are analytic on the closed disk in $z$ and
+vanish at zero. As for the first correction in Section~\ref{sec:full},
+$\langle a\Re b_l\rangle=\langle A_l\Re\psi\rangle$.
+Taking the next two coefficients in \eqref{eq:avgformula} gives
+\begin{align*}
+ E_2&=\langle 2a\Re b_2+A_1(\Re b_1+\log a+1)\rangle,\\
+ E_3&=\langle 2a\Re b_3+A_1\Re b_2+
+                   A_2(\Re b_1+\log a+1)+A_1^2/(2a)\rangle .
+\end{align*}
+Expanding the elementary terms in $H_n'$ gives
+\[
+                  M_2=1/12-u/24+E_2',\qquad M_3=u/24+E_3'.
+\]
+These formulas and \eqref{eq:mean-expand} determine
+\eqref{eq:explicitgrid} through degree three in $t$.
+
+To evaluate at a specified $\rho$, use
+$u=u_*+q_1t+q_2t^2+q_3t^3$ and $\partial=V_n^{-1}\,d/du$
+in the right side of \eqref{eq:explicitgrid}, with $s_0=\rho t$.
+Set its $\partial$ derivative equal to zero through degree
+three. At order $l$ the coefficient of $q_l$ in this equation
+is $-V''(u_*)/V(u_*)^3$. Substituting the resulting $u$ in
+$H_n'$ gives $X_l(\rho)$ for $1\le l\le3$. In the derivative
+equation the terms starting at order $t^j$, for $0\le j\le3$,
+require at most $2+2j$ derivatives of $H_n'$ before substitution
+of $u$. Substitution needs at most $3-j$ more. Thus derivatives
+of $H'$ through order eight suffice, and derivatives of
+$M_1,M_2,M_3$ through order seven suffice.
+
+
+\section{Enclosing the first correction}\label{sec:balls}
+The rational computation in \texttt{certificate.py}, with the
+cutoff increased to $K=240$, gives
+\[
+            5.10806538609936862552874
+       < u_* <5.10806538609936862552875.
+\]
+The derivative $V'$ is positive and negative at the respective
+endpoints. The bound on its absolute value there is less than
+$3\cdot 10^{-26}$. The second program
+\texttt{corrections.py} uses complex ball arithmetic. We give
+the analytic and rounding error bounds separately.
+
+\subsection{A common domain for numerical integration}
+For $|u-5.1|\le0.02$, $|\Im x|\le0.02$, put
+\[
+       z=e^{ix},\quad
+       \Psi(f)=\frac{1+w}{1-w},\qquad w=z e^{-uf/2}.
+\]
+The convex domain $\Re f>0.6$, $|f|<1.7$ contains exactly one
+solution $F=\Psi(F)$. In its closure we have
+$|w|\le e^{0.02-2.55(0.6)+0.01(1.7)}<0.23$.
+Hence $\Psi$ maps that closure strictly inside the domain since
+$\Re\Psi\ge(1-|w|)/(1+|w|)$ and
+$|\Psi|\le(1+|w|)/(1-|w|)$. Homotopy to the constant map $1$
+gives a single simple fixed point by the argument principle.
+It is the circular boundary value for real parameters. Indeed the
+fixed point stays in this same domain for $|z|\le1$ by the same
+argument and agrees with the unique solution inside the disk.
+In particular $F$ is jointly analytic here.
+
+With $P=\Re F$, $D=1+u(F^2-1)/4$, we have
+\[
+  |1-D|=\frac{|u|\,P}{2\sinh(-\log|w|)}
+       \le\frac{2.56P}{\sinh(2.55P-0.037)}<0.8
+                                  \qquad(P\ge0.6).
+\]
+For the last inequality the quotient is decreasing and the
+endpoint bound follows already from the first two nonzero terms
+of the hyperbolic sine. For
+$a=(F(e^{ix})+F(e^{-ix}))/2$ we have $\Re a>0.6$, $|a|<1.7$.
+In the formulas for the four integrands of $H'+1/(2u)$,
+$E_1,E_2,E_3$, real parts on the real circle are extended by
+averaging the expressions at $x$ and $-x$. The first two
+integrands are
+\[
+ J(x,u)=a^3/6,\qquad
+ B(x,u)=a\left(\log a-\tfrac12(\log D(x)+\log D(-x))\right).
+\]
+All four are analytic and even in $x$, bounded in modulus by
+$10^{15}$ on the indicated domain. For instance
+$|\log D|\le-\log(0.2)$, $|\log a|\le|\log|a||+\pi/2$,
+$|p|\le4$ and $|L_0|\le26$. Substitution gives
+\[
+  |h_3|\le2,\quad |h_4|\le5,\quad |h_5|\le20,\quad |h_6|\le90,
+  \qquad |b_2|<2\cdot10^4,\quad |b_3|<3\cdot10^9.
+\]
+For $|A_1|<300$, $|A_2|<10^8$ one can use
+$\partial_F L_0=-F L_0^2/2$ and
+$p\partial_F h_j=-2h_{j+1}$.
+
+Use the $8192$ equally spaced points $x_j=2\pi j/8192$ on the
+circle. For an integrand bounded by $10^{15}$, shifting the contour
+to either edge of the strip bounds its Fourier coefficient at
+frequency $l$ by $10^{15}e^{-|l|/50}$. The error for the average is at
+most $2\cdot10^{15}/(e^{8192/50}-1)$. By Cauchy's estimate on a
+parameter disk of radius $0.01$ this error, including any derivative
+of order at most eight at $u_*$, is less than
+\[
+          \frac{2\cdot10^{15}\cdot 8!\cdot10^{16}}
+                        {e^{8192/50}-1}<10^{-32}.
+\]
+
+\subsection{Ball arithmetic at the nodes}
+At each node the program uses a numerical iteration only to
+propose a center $c$. Throughout the interval for $u_*$ it
+checks that $|c-\Psi(c)|<10^{-22}$, and that the closed disk
+$|f-c|\le10^{-21}$ lies in the indicated domain and has
+$|\Psi'(f)|<0.8$. The disk is therefore mapped into itself
+contractively and encloses the required solution.
+We use the implicit derivative
+\[
+          F_u=-\frac{F(F^2-1)}{4+u(F^2-1)}
+\]
+to compute the first eight nonconstant Taylor coefficients recursively.
+For real $u$ the Taylor coefficients at the opposite node are
+their conjugates. Ball arithmetic with $180$ bits of working
+precision propagates the enclosures through the products,
+logarithms and sums. For the real interval input these operations
+compute enclosures for each Taylor coefficient centered at any
+point of the interval. We add the preceding quadrature bound
+to every Taylor coefficient before differentiation. Only half
+of the circle needs to be evaluated by symmetry.
+
+In view of \eqref{eq:sharp-circle-cube} and \eqref{eq:mean-expand}
+we differentiate
+\[
+   \langle J\rangle-1/(2u)=H'(u),\qquad
+   \langle B\rangle-u/4+\tfrac12\log u
+       \quad\text{whose derivative is }M_1(u).
+\]
+The resulting enclosures include
+\[
+\begin{aligned}
+ -0.003719485 &< V''(u_*) < -0.003719484,\\
+  0.005105024 &< V'''(u_*) < 0.005105025,\\
+ -0.125722341 &< M_1(u_*) < -0.125722340,\\
+ -0.042977518 &< V_1(u_*) < -0.042977517,\\
+   8.06853983 &< \delta_* < 8.06853984 .
+\end{aligned}
+\]
+Using the unrounded intervals in \eqref{eq:corr} yields the
+numerical bounds of Theorem~\ref{th:second}.
+
+Finally the program evaluates the recursion for $X_l$ at
+$\rho=0,1,2,3$ and interpolates with finite differences. These
+are evaluations of polynomials. They do not require a global
+statement about the minimizing indices at such large orders.
+For reference, each displayed coefficient below differs from
+the exact one by less than $10^{-7}$,
+\[
+ \begin{aligned}
+ X_2(\rho)&\simeq 0.220945999-1.855763071\rho-12.855448274\rho^2,\\
+ X_3(\rho)&\simeq 14.261356357-194.282930433\rho
+                        +82.355807688\rho^2+48.349195735\rho^3 .
+ \end{aligned}
+\]
+Equation~\eqref{eq:round} uses the exact coefficients.
+Its error constant is unspecified. In particular the formula
+does not give a finite threshold for correct rounding.
+\hfill$\square$
+
+\paragraph{Status.}
+This AI-assisted research preprint has not undergone peer review.
+The analytic proof is not formally verified. The accompanying
+programs check the stated numerical enclosures.
+
+\begin{thebibliography}{99}
+\bibitem{EM}
+N. M. Ercolani and K. D. T.-R. McLaughlin,
+\href{https://arxiv.org/abs/math-ph/0211022}{Asymptotics of the
+partition function for random matrices via Riemann--Hilbert
+techniques, and applications to graphical enumeration},
+arXiv:math-ph/0211022.
+
+\bibitem{GM}
+A. Guionnet and E. Maurel-Segala,
+\href{https://arxiv.org/abs/math/0601040}{Second order asymptotics for
+matrix models}, arXiv:math/0601040.
+
+\bibitem{GS}
+A. Guionnet and D. Shlyakhtenko,
+\href{https://arxiv.org/abs/1204.2182}{Free monotone transport},
+\emph{Invent. Math.} \textbf{197} (2014), 613--661.
+
+\bibitem{Kab}
+Z. Kabluchko,
+\href{https://doi.org/10.5802/ahl.227}{Lee--Yang zeroes of the
+Curie--Weiss ferromagnet, unitary Hermite polynomials, and the
+backward heat flow},
+\emph{Ann. Henri Lebesgue} \textbf{8} (2025), 1--34.
+
+\bibitem{Kab2} Z. Kabluchko,
+\href{https://arxiv.org/abs/2511.01456v2}{Zero distribution of
+multiplicative Hermite and Laguerre polynomials},
+arXiv:2511.01456v2 (2026).
+
+\bibitem{Kat} O. M. Katkova,
+\href{https://arxiv.org/abs/math/0505174}{Multiple positivity
+and the Riemann zeta-function}, arXiv:math/0505174 (2005).
+
+\bibitem{LHW} S. Li, T. Hu and D. Wang,
+\href{https://arxiv.org/abs/2612.00653}{Plancherel--Rotach
+asymptotics of unitary Hermite polynomials and distribution
+of Lee--Yang zeros of Curie--Weiss model},
+arXiv:2612.00653 (2026).
+
+\bibitem{Min}
+\href{https://github.com/mathinfty/binomial-discriminant-minors/blob/8f635a44edcddf79d7cfd4d9332a8cdb50dbbc5b/minors.pdf}{\emph{The order of total positivity of the
+reduced binomial discriminant}}, companion preprint, 2026,
+revision \texttt{8f635a4}.
+
+\bibitem{Pos}
+\href{https://github.com/mathinfty/binomial-discriminant/blob/c79191b747511775dcb8e4ac553193c75d0ec406/positivity.pdf}{\emph{Positivity of the reduced binomial discriminant}},
+companion preprint with Lean sources, 2026, revision
+\texttt{c79191b}.
+
+\bibitem{Sokal}
+A. D. Sokal,
+\href{https://semflajolet.math.cnrs.fr/wp-content/uploads/2022/03/Sokal-slides-IHP.pdf}{\emph{Coefficientwise total positivity
+(via continued fractions) for some Hankel matrices of combinatorial
+polynomials}},
+S\'eminaire Philippe Flajolet, 5 June 2014, slides 32--34.
+\end{thebibliography}
+\end{document}
